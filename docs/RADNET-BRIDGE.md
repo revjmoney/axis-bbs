@@ -16,7 +16,7 @@
 
 **What has been tested**
 - A round trip between `axis_bridge` and the PR 8 branch, both ways, on a message-base folder: text conversion, no repeats on a second import, no echo back. It passed on 2026-11-29 against PR 8 at `25f6156` on RadNet v0.8. Not yet tried with a live board's card.
-- Four host tests in `tests/test_bridgebundle.cpp`, built alone. The whole AXIS test suite has not been run on this branch.
+- The whole AXIS host test suite passed in GitHub's Build for this code at `ff6d92f` (1262 tests on Linux, including the bridge tests in `tests/test_bridgebundle.cpp`).
 - An LFD3K-SM radio caller reaching **RadNet itself** through PR 8's listener. That path does not involve AXIS: the modem forwards the call straight to RadNet. Results and logs are in PR 8.
 
 There is no live link between an AXIS board and a RadNet station, and AXIS callers cannot call RadNet from inside AXIS.
