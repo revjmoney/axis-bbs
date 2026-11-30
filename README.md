@@ -31,6 +31,7 @@ The ESP32 is a great little BBS, but it is small: 4 MB of flash and no PSRAM. Th
 | 3. PC-main cluster | The PC as the cluster's main with ESP32 boards as nodes | Next |
 | 4. Retro callers | C64, Amiga and Z80 terminals | Planned |
 | 5. Mesh dial-in | Callers over a radio mesh | Planned |
+| RadNet compatibility | Message posts to and from NecroTechs RadNet by bundle file ([RADNET-BRIDGE.md](docs/RADNET-BRIDGE.md)) | Built, **pending approval** from RadNet's author |
 | 6. DOS doors | Unmodified DOS door EXEs on the PC (the `dosemu/` engine) | Planned |
 | 7. Windows | A native Windows build and installer | **Coming soon** |
 | 8. More architectures | Beyond x86_64, ARM64 and 32-bit ARM | Planned |
@@ -100,6 +101,7 @@ Our test cluster: board 1 (SD card, nodes 1+2), board 2 (nodes 3+4) and a headle
 | Nets | Sysop Net and User Net between boards, with signed records, voting on new boards and Net Files ([NETS.md](docs/NETS.md)) | [nets](docs/NETS.md) |
 | SD card clustering | Every card in the cluster as one library, with mirrored areas (built, PC tested). **Work in progress:** the SD disc changer, each card a hot-swappable disc with FILE_ID.DIZ descriptions | [sd-pool](https://revjmoney.github.io/axis-bbs/docs.html#sd-pool) |
 | Radio dial-in | Callers over the LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM (LFD3K-SM) LoRa modem, with light screens for slow radio tiers | [radio](https://revjmoney.github.io/axis-bbs/docs.html#radio) |
+| RadNet (pending) | **Waiting on approval from RadNet's author.** Trade message posts with [NecroTechs RadNet](https://github.com/longwoodgeek/necrotechs-radnet) as a bundle file, using the PC tool `axis_bridge`. RadNet's half is a draft pull request ([PR 8](https://github.com/longwoodgeek/necrotechs-radnet/pull/8)), so stock RadNet cannot read the bundles yet. Built from source, not in the release packages or the board image | [RADNET-BRIDGE.md](docs/RADNET-BRIDGE.md) |
 | Chat | Teleconference, node messages, broadcasts, split-screen chat | [chat](https://revjmoney.github.io/axis-bbs/docs.html#chat) |
 | Native LORD | Legend of the Red Dragon in C++, on the board, over telnet. Several callers can play at once. Art and warriors come from the installed LORD folder. | [lord](https://revjmoney.github.io/axis-bbs/docs.html#lord) |
 | DOS emulator | A separate PC build (`dosemu/`, `doorhost`) for an unmodified EXE such as LORD.EXE or BBS Black Jack. It is not linked into the ESP32 image. | [dosemu](https://revjmoney.github.io/axis-bbs/docs.html#dosemu) |

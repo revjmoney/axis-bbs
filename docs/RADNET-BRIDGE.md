@@ -2,7 +2,26 @@
 <!-- Copyright (C) 2026 Rev. J. Money -->
 # RadNet bridge (axis_bridge)
 
-`axis_bridge` moves posts between AXIS message areas and [NecroTechs RadNet](https://github.com/longwoodgeek/necrotechs-radnet), an offline-first Python BBS that runs over Reticulum and LoRa. Both sides read and write the same file, a **radnet-bridge v1 bundle** (JSON Lines). RadNet's side is `python -m radnet bridge export|import`; its format page is `docs/axis-bridge-bundle-v1.md` in that repository.
+`axis_bridge` moves posts between AXIS message areas and [NecroTechs RadNet](https://github.com/longwoodgeek/necrotechs-radnet), an offline-first Python BBS. Both sides read and write the same file, a **radnet-bridge v1 bundle** (JSON Lines). RadNet's side, in PR 8, is `python -m radnet bridge export|import`; its format page there is `docs/axis-bridge-bundle-v1.md`.
+
+## Status: pending approval
+
+**RadNet's half is not in RadNet yet.** It is a draft pull request, [longwoodgeek/necrotechs-radnet PR 8](https://github.com/longwoodgeek/necrotechs-radnet/pull/8), against RadNet's unmerged v0.8 branch, and it is waiting on RadNet's author, Gerry Martin (LongwoodGeek). He has not approved, reviewed or endorsed it. Until he merges it, stock RadNet has no `bridge` command, and the command, the options and the bundle format may change. If he declines it, this tool only works with a copy of that branch.
+
+| Piece | Where | State |
+|---|---|---|
+| `axis_bridge` (AXIS side, this page) | this repository | Built, not in a release |
+| `radnet bridge export/import` (RadNet side) | RadNet PR 8 | Draft, waiting for review |
+| `radnet serve` (telnet and LFD3K-SM callers into RadNet) | RadNet PR 8 | Draft, waiting for review |
+
+**What has been tested**
+- A round trip between `axis_bridge` and the PR 8 branch, both ways, on a message-base folder: text conversion, no repeats on a second import, no echo back. It passed on 2026-11-29 against PR 8 at `25f6156` on RadNet v0.8. Not yet tried with a live board's card.
+- Four host tests in `tests/test_bridgebundle.cpp`, built alone. The whole AXIS test suite has not been run on this branch.
+- An LFD3K-SM radio caller reaching **RadNet itself** through PR 8's listener. That path does not involve AXIS: the modem forwards the call straight to RadNet. Results and logs are in PR 8.
+
+There is no live link between an AXIS board and a RadNet station, and AXIS callers cannot call RadNet from inside AXIS.
+
+## What it is
 
 It is a PC tool, built with the PC build like `axis_netpeer`. It is not in the board image. Nothing is sent over a network: carry the file however you like.
 
@@ -20,7 +39,7 @@ axis_bridge import --msgs <dir> [--area <area>] <in.jsonl>
 - **Import** posts the bundle's posts into one area, `radnet` unless `--area` says otherwise. Add that area to the board's message areas (`msgareaN=radnet|RadNet`) so callers see it.
   - Run import while the BBS is stopped, or into a card copy you put back. The BBS keeps its own place in each area file.
 
-Example, both ways:
+Example, both ways (the `radnet` commands need the PR 8 branch):
 
 ```
 axis_bridge export --msgs card/msgs --station 0a1b2c3d4e5f6789 --config card/axis.ini to-radnet.jsonl general cnc sn_support
