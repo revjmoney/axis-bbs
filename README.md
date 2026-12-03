@@ -14,7 +14,7 @@ The software behind **AXIS UNDERGROUND CNC**. Made by Rev. J. Money, the maker o
 
 ## Where AXIS is going
 
-The ESP32 is a great little BBS, but it is small: 4 MB of flash and no PSRAM. The goal now is a BBS that can grow and hold it's own with the other telnet BBS packages, with an edge nobody else has: retro and radio dial-in (the LFD3K-SM LoRa modem, mesh, and old C64, Amiga and Z80 callers).
+The ESP32 is a great little BBS, but it is small: 4 MB of flash and no PSRAM. The goal now is a BBS that can grow and hold its own with the other telnet BBS packages, with an edge nobody else has: retro and radio dial-in (the [LFD3K-SM](https://github.com/revjmoney/lfd3k-sm) LoRa modem, mesh, and old C64, Amiga and Z80 callers).
 
 - **One shared core.** The BBS itself (menus, screens, messages, files, doors, the sysop commands) is one C++ code base in `src/bbs` and `src/app`. The PC program and the board both build from it.
 - **The PC is the main.** On Linux, `axispc` runs many callers in one program. In a cluster the PC is always the main board, and the ESP32 boards join it as nodes.
@@ -50,7 +50,7 @@ These are from the native Linux build running AXIS UNDERGROUND CNC's own data wi
 
 There are two Linux programs:
 
-- **`axispc`**, the new PC app. It is one program for many callers over telnet and the LFD3K-SM radio modem, with the waiting-for-caller screen in your terminal (`--terminal`) or running as a service (`--headless`).
+- **`axispc`**, the new PC app. It is one program for many callers over telnet and the [LFD3K-SM](https://github.com/revjmoney/lfd3k-sm) radio modem, with the waiting-for-caller screen in your terminal (`--terminal`) or running as a service (`--headless`).
 - **`axis`**, the board's own firmware compiled for Linux. It shows the board's screens in a desktop window (`--window`), in a terminal, or headless, and it can join a cluster of ESP32 boards.
 
 Both keep everything in one data folder (`--data DIR`, default `~/.axis`, or `/var/lib/axis` for the service), with the same layout as a board's SD card and flash.
@@ -99,7 +99,7 @@ Our test cluster: board 1 (SD card, nodes 1+2), board 2 (nodes 3+4) and a headle
 | Multinode | Up to 4 callers per board; more boards join as nodes of one BBS with failover; boards link only with a shared cluster key (`@CLUSTERKEY`) | [multinode](https://revjmoney.github.io/axis-bbs/docs.html#cluster-key) |
 | Nets | Sysop Net and User Net between boards, with signed records, voting on new boards and Net Files ([NETS.md](docs/NETS.md)) | [nets](docs/NETS.md) |
 | SD card clustering | Every card in the cluster as one library, with mirrored areas (built, PC tested). **Work in progress:** the SD disc changer, each card a hot-swappable disc with FILE_ID.DIZ descriptions | [sd-pool](https://revjmoney.github.io/axis-bbs/docs.html#sd-pool) |
-| Radio dial-in | Callers over the LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM (LFD3K-SM) LoRa modem, with light screens for slow radio tiers | [radio](https://revjmoney.github.io/axis-bbs/docs.html#radio) |
+| Radio dial-in | Callers over the LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM ([LFD3K-SM](https://github.com/revjmoney/lfd3k-sm)) LoRa modem, with light screens for slow radio tiers | [radio](https://revjmoney.github.io/axis-bbs/docs.html#radio) |
 | Chat | Teleconference, node messages, broadcasts, split-screen chat | [chat](https://revjmoney.github.io/axis-bbs/docs.html#chat) |
 | Native LORD | Legend of the Red Dragon in C++, on the board, over telnet. Several callers can play at once. Art and warriors come from the installed LORD folder. | [lord](https://revjmoney.github.io/axis-bbs/docs.html#lord) |
 | DOS emulator | A separate PC build (`dosemu/`, `doorhost`) for an unmodified EXE such as LORD.EXE or BBS Black Jack. It is not linked into the ESP32 image. | [dosemu](https://revjmoney.github.io/axis-bbs/docs.html#dosemu) |
