@@ -40,7 +40,11 @@ TEST_CASE("then the parts move: only the cells that change are sent, by position
 TEST_CASE("the marquee scrolls the RotatoCAM message across the bottom row") {
     Splash      s(0);
     std::string out = run(s, 0, Splash::kTypeMs + Splash::kFxMs);
-    CHECK(out.find("5-axis") != std::string::npos);
+    // Marquee letters are sent with cursor/colour codes between them; use the text-only stream.
+    CHECK(textOnly(out).find("4-axis rotary CAM for the rest of us") != std::string::npos);
+    CHECK(out.find("4-axis") != std::string::npos);
+    CHECK(out.find("5-axis") == std::string::npos);
+    CHECK(out.find("5-AXIS") == std::string::npos);
     CHECK(out.find("\x1b[24;1H") != std::string::npos);
 }
 
