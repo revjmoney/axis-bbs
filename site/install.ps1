@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Rev. J. Money
-# Build AXIS Micro BBS, the LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM - LFD3K-SM, or both on your own
+# Build Axis Micro BBS, the LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM - LFD3K-SM, or both on your own
 # Windows PC (Windows PowerShell 5.1), and flash them. The installer page fills in this command:
 #
 #   & ([scriptblock]::Create((irm https://revjmoney.github.io/axis-bbs/install.ps1))) -Board no-doors -Target cyd -Release v0.61 -Flash
@@ -13,8 +13,8 @@
 #   -Flash             flash what was built (otherwise it only builds)
 #   -Port COMx         the board's serial port (asked when left out)
 #   -RadioPort COMx    the radio's port when both are flashed (asked when left out)
-#   -Release TAG       the AXIS Micro BBS release to build (the latest when left out)
-#   -Source DIR        build from this AXIS Micro BBS source folder instead of the release download
+#   -Release TAG       the Axis Micro BBS release to build (the latest when left out)
+#   -Source DIR        build from this Axis Micro BBS source folder instead of the release download
 #   -DryRun            print every step, download nothing, build nothing, flash nothing
 #
 # Tools go into %LOCALAPPDATA%\axis-build (or $env:AXIS_BUILD_HOME): Python (yours in a venv, or a
@@ -67,7 +67,7 @@ function Test-Dry { return [bool]$DryRun }
 
 function Show-Banner {
     Say "=================================================================="
-    Say " AXIS Micro BBS: build it yourself"
+    Say " Axis Micro BBS: build it yourself"
     Say " and the $ModemName"
     Say " by Rev. J. Money / jmscnc.com"
     Say "=================================================================="
@@ -137,7 +137,7 @@ function Read-Args {
 }
 
 function Test-System {
-    if ((Test-Path variable:IsMacOS) -and $IsMacOS) { Stop-Axis "macOS is not supported. AXIS Micro BBS builds on Windows and Linux only." }
+    if ((Test-Path variable:IsMacOS) -and $IsMacOS) { Stop-Axis "macOS is not supported. Axis Micro BBS builds on Windows and Linux only." }
     if ((Test-Path variable:IsLinux) -and $IsLinux) { Stop-Axis "On Linux, use install.sh." }
     if ($PSVersionTable.PSVersion.Major -lt 5) { Stop-Axis "This needs Windows PowerShell 5.1 or newer." }
 }
@@ -298,8 +298,8 @@ function Get-Source([string]$Name, [string]$Url, [string]$Dir) {
 
 function Initialize-Source {
     if ($Source) {
-        Step ("AXIS Micro BBS source: " + $Source)
-        if (-not (Test-Path (Join-Path $Source "installer\presets.json"))) { Stop-Axis ($Source + " is not an AXIS Micro BBS source folder") }
+        Step ("Axis Micro BBS source: " + $Source)
+        if (-not (Test-Path (Join-Path $Source "installer\presets.json"))) { Stop-Axis ($Source + " is not an Axis Micro BBS source folder") }
         $script:Src = (Resolve-Path $Source).Path
         Test-SourceFiles
         return
@@ -310,15 +310,15 @@ function Initialize-Source {
         else {
             $idx = Invoke-RestMethod -Uri ($AxisSite + "releases/index.json") -UseBasicParsing
             $rel = [string]$idx.latest
-            if (-not $rel) { Stop-Axis "there is no AXIS Micro BBS release yet" }
+            if (-not $rel) { Stop-Axis "there is no Axis Micro BBS release yet" }
             if ($rel -match '[^A-Za-z0-9._-]') { Stop-Axis "the release index names an odd tag" }
             Say ("Latest release: " + $rel)
         }
     }
     $script:ReleasePick = $rel
-    Step ("AXIS Micro BBS source at release " + $rel)
+    Step ("Axis Micro BBS source at release " + $rel)
     $script:Src = Join-Path $script:Tools ("src\axis-bbs-" + $rel)
-    Get-Source "AXIS Micro BBS" ($AxisRepo + "/archive/refs/tags/" + $rel + ".tar.gz") $script:Src
+    Get-Source "Axis Micro BBS" ($AxisRepo + "/archive/refs/tags/" + $rel + ".tar.gz") $script:Src
     if (-not (Test-Dry)) { Test-SourceFiles }
 }
 
@@ -328,7 +328,7 @@ function Test-SourceFiles {
         if (-not (Test-Path (Join-Path $script:Src $f))) {
             $rel = $script:ReleasePick
             if (-not $rel) { $rel = "here" }
-            Stop-Axis ("This AXIS Micro BBS source has no " + $f + ": release " + $rel + " predates the build-it-yourself scripts. Pick a newer release.")
+            Stop-Axis ("This Axis Micro BBS source has no " + $f + ": release " + $rel + " predates the build-it-yourself scripts. Pick a newer release.")
         }
     }
 }
@@ -410,7 +410,7 @@ function Get-ReleaseArg {
 }
 
 function Invoke-BoardJob {
-    if ($script:TargetPick -eq "esp32") { Step "AXIS Micro BBS for a bare ESP32" } else { Step "AXIS Micro BBS for a CYD" }
+    if ($script:TargetPick -eq "esp32") { Step "Axis Micro BBS for a bare ESP32" } else { Step "Axis Micro BBS for a CYD" }
     if ($Flash) { Invoke-Probe "board" $Port "" }
     Say ("Building with AXIS_OFF=" + $script:AxisOffValue)
     Invoke-Native $script:Py @("-m", "platformio", "run", "-d", $script:Src, "-e", "cyd") @{
@@ -544,7 +544,7 @@ function Invoke-AxisInstall {
     if ($script:DoRadio) { Invoke-RadioJob }
     Say ""
     if (Test-Dry) { Say "DRY RUN finished: nothing was downloaded, built or flashed." }
-    else { Say "Finished. AXIS Micro BBS by Rev. J. Money / jmscnc.com" }
+    else { Say "Finished. Axis Micro BBS by Rev. J. Money / jmscnc.com" }
 }
 
 $ErrorActionPreference = "Stop"

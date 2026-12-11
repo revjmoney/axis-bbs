@@ -37,7 +37,7 @@ const std::vector<std::string>& tzNames() {
 }
 
 std::vector<FileArea> defaultFileAreas() {
-    return {{"axis", "Axis Micro BBS Firmware"},  // this firmware, the BBS, our door code
+    return {{"axis", "Axis Micro BBS"},  // this firmware, the BBS, our door code
             {"rotatocam-pro", "RotatoCAM: Pro"},
             {"rotatocam-free", "RotatoCAM: Free"},
             {"cnc-free", "CNC Software: Freeware"},
@@ -275,7 +275,7 @@ BbsConfig mergeSettings(const BbsConfig& mine, const std::string& mainIni) {
 }
 
 std::string formatConfig(const BbsConfig& c) {
-    std::string s = "# Axis Micro BBS Firmware settings (written by the board; safe to edit)\n";
+    std::string s = "# Axis Micro BBS settings (written by the board; safe to edit)\n";
     auto kv = [&](const char* k, const std::string& v) { s += std::string(k) + "=" + v + "\n"; };
     kv("bbs_name", c.bbsName);
     kv("sysop_handle", c.sysopHandle);

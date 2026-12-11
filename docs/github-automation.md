@@ -67,7 +67,7 @@ findings are listed in the Security tab, where each can be fixed or dismissed.
 ### Release
 
 ```
-git tag -a v0.52 -m "AXIS BBS 0.52: what changed"
+git tag -a v0.52 -m "Axis Micro BBS 0.52: what changed"
 git push origin v0.52
 ```
 

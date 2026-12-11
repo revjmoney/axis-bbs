@@ -1,5 +1,5 @@
 [Unit]
-Description=AXIS BBS (native Linux program)
+Description=Axis Micro BBS (native Linux program)
 After=network-online.target
 Wants=network-online.target
 

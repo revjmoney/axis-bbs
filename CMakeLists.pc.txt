@@ -485,7 +485,7 @@ if(UNIX AND NOT APPLE AND TARGET axispc AND CMAKE_MATCH_1)
   set(CPACK_PACKAGE_NAME "axispc")
   set(CPACK_PACKAGE_VERSION "${AXISPC_VERSION}")
   set(CPACK_PACKAGE_CONTACT "Rev. J. Money <axis@jmscnc.com>")
-  set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "AXIS BBS, the native PC bulletin board program")
+  set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Axis Micro BBS, the native PC bulletin board program")
   set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Rev. J. Money <axis@jmscnc.com>")
   set(CPACK_DEBIAN_PACKAGE_SECTION "comm")
   # Depends only on libc6 and libstdc++6: axispc links the BBS core statically and uses pthread (in libc6).

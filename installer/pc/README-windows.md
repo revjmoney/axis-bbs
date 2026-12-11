@@ -1,6 +1,6 @@
 # axispc on Windows (portable)
 
-`axispc.exe` is the AXIS BBS built as a native Windows x64 program (the same shared core the
+`axispc.exe` is Axis Micro BBS built as a native Windows x64 program (the same shared core the
 ESP32 board and the Linux build run), on one event loop thread. This zip is the program, the
 ANSI art from the source tree, and this file. It is not an installer and it does not register
 a Windows service.

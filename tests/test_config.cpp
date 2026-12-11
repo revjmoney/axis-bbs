@@ -136,7 +136,7 @@ TEST_CASE("config has the default file areas, music and CAD/CAM included") {
     };
     CHECK(c.areas.size() == 19);
     CHECK(has("ANSI Packs"));
-    CHECK(c.areas[0].name == "Axis Micro BBS Firmware");  // our own area comes first
+    CHECK(c.areas[0].name == "Axis Micro BBS");  // our own area comes first
     CHECK(has("RotatoCAM: Pro"));
     CHECK(has("Abandonware"));
     CHECK(has("CAD/CAM Software"));

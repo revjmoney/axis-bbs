@@ -1,12 +1,12 @@
-# AXIS BBS
+# Axis Micro BBS
 
 **A real, old-school telnet BBS, written from scratch in C++.** ANSI art, ZMODEM file areas, messages and email, live multinode chat, a sysop console, Legend of the Red Dragon as a native door, radio dial-in over LoRa, and clusters of boards that run as one BBS.
 
 AXIS started life as firmware for the ESP32 "Cheap Yellow Display". It is growing into a **full native BBS for Linux, with Windows coming soon**, built around the same shared C++ core. The ESP32 boards stay part of the family as the small, compatible build: a standalone pocket BBS, or extra nodes for a bigger board.
 
-The software behind **AXIS UNDERGROUND CNC**. Made by Rev. J. Money, the maker of [RotatoCAM](https://rotatocam.com).
+**Axis Micro BBS** is the software behind the **AXIS UNDERGROUND CNC** test board. Made by Rev. J. Money, the maker of [RotatoCAM](https://rotatocam.com).
 
-**[Buy me a coffee](https://buymeacoffee.com/revjmoney)** · [Website](https://revjmoney.github.io/axis-bbs/) · [Docs / Wiki](https://revjmoney.github.io/axis-bbs/docs.html) · [Buy a board](https://jmscnc.com/product/axis-underground-bbs-ready-to-plug-in/) · [On jmscnc.com](https://jmscnc.com/axis-bbs/) · [RotatoCAM](https://rotatocam.com) · [jmscnc.com](https://jmscnc.com)
+**[Buy me a coffee](https://buymeacoffee.com/revjmoney)** · **[Patreon (JMSCNC)](https://www.patreon.com/cw/jmscnc)** · [Website](https://revjmoney.github.io/axis-bbs/) · [Docs / Wiki](https://revjmoney.github.io/axis-bbs/docs.html) · [Buy a board](https://jmscnc.com/product/axis-underground-bbs-ready-to-plug-in/) · [On jmscnc.com](https://jmscnc.com/axis-bbs/) · [RotatoCAM](https://rotatocam.com) · [jmscnc.com](https://jmscnc.com)
 
 <p align="center"><img src="site/media/splash.gif" alt="The animated RotatoCAM ANSI splash a caller sees on connect" width="640"></p>
 
@@ -72,7 +72,7 @@ Ports and limits live in `axis.conf` in the data folder: `lan_port` (2323), `pub
 
 ## The ESP32 board build
 
-The ESP32 build is **Axis Micro BBS Firmware**: the same BBS on the "Cheap Yellow Display" (CYD, ESP32-2432S028R: 2.8" 320x240 touchscreen, 4 MB flash, no PSRAM). The little board is the whole BBS, or a node of a bigger one. It keeps getting the shared core's features that fit under its flash line.
+The ESP32 build is the **Axis Micro BBS firmware**: the same BBS on the "Cheap Yellow Display" (CYD, ESP32-2432S028R: 2.8" 320x240 touchscreen, 4 MB flash, no PSRAM). The little board is the whole BBS, or a node of a bigger one. It keeps getting the shared core's features that fit under its flash line.
 
 ### The cluster family
 
@@ -82,7 +82,7 @@ Our test cluster: board 1 (SD card, nodes 1+2), board 2 (nodes 3+4) and a headle
 
 ### Get one
 
-<a href="https://jmscnc.com/product/axis-underground-bbs-ready-to-plug-in/"><img src="site/media/axisbbs-cyd.jpg" alt="The AXIS BBS board, ready to plug in" width="480"></a>
+<a href="https://jmscnc.com/product/axis-underground-bbs-ready-to-plug-in/"><img src="site/media/axisbbs-cyd.jpg" alt="The Axis Micro BBS board, ready to plug in" width="480"></a>
 
 **[Ready to plug in: $79.00 + $9.00 shipping (US)](https://jmscnc.com/product/axis-underground-bbs-ready-to-plug-in/)**. The board in a clear acrylic case with the firmware installed and tested, a touch stylus and a USB cable. You supply USB power and 2.4 GHz WiFi. **microSD card not included:** add your own (FAT32) to turn on the file areas. The [web installer](https://revjmoney.github.io/axis-bbs/install.html) flashes the latest board release from your browser.
 
@@ -159,9 +159,9 @@ More: [hardware and building](https://revjmoney.github.io/axis-bbs/docs.html#har
 
 ## Credits
 
-AXIS BBS, Axis Micro BBS Firmware and the AXIS UNDERGROUND CNC board are created by **Rev. J. Money**: [rotatocam.com](https://rotatocam.com) and [jmscnc.com](https://jmscnc.com).
+Axis Micro BBS and the AXIS UNDERGROUND CNC board are created by **Rev. J. Money**: [rotatocam.com](https://rotatocam.com) and [jmscnc.com](https://jmscnc.com).
 
-If AXIS makes you smile, [buy me a coffee](https://buymeacoffee.com/revjmoney).
+If AXIS makes you smile, [buy me a coffee](https://buymeacoffee.com/revjmoney) or join the [Patreon (JMSCNC)](https://www.patreon.com/cw/jmscnc).
 
 ## License
 

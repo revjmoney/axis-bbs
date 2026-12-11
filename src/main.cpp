@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Rev. J. Money
-// Axis Micro BBS Firmware entry: board, storage, settings, WiFi, the telnet listener
+// Axis Micro BBS entry: board, storage, settings, WiFi, the telnet listener
 // and the sysop screen. On first boot it runs setup (tap: on this screen or over telnet).
 // Several callers per board. Each can be in native LORD, an ANSI movie or pack, or a transfer.
 #include <Arduino.h>
@@ -6578,7 +6578,7 @@ void setup() {
     delay(200);
     const char* panel = boardInit(1, 40000000);
     if (boardHasPanel() && !screenBandsInit()) Serial.println("axis: no memory for the screen band");  // (headless: none)
-    Serial.printf("\naxis: Axis Micro BBS Firmware %s booting, panel %s, heap %u\n", axis::bbs::kAxisVersion, panel,
+    Serial.printf("\naxis: Axis Micro BBS %s booting, panel %s, heap %u\n", axis::bbs::kAxisVersion, panel,
                   ESP.getFreeHeap());
     if (boardHasPanel()) title("starting...");  // straight to the panel: the full copy is only made for a screen other than the WFC
     storageInit();
@@ -6600,7 +6600,7 @@ void setup() {
     userSync.changed(users);  // what we have counts as sent: only new changes go over the link
     for (auto& l : eventFile.tail(40)) events.add(l);  // the Logs screen picks up where it left off
     eventFileReady = true;
-    logEvent("boot: Axis Micro BBS Firmware " + String(axis::bbs::kAxisVersion) + " (reset=" + axis::bbs::resetToken(boardDiag_.resetCode) + ")");
+    logEvent("boot: Axis Micro BBS " + String(axis::bbs::kAxisVersion) + " (reset=" + axis::bbs::resetToken(boardDiag_.resetCode) + ")");
     {
         int r = boardDiag_.resetCode;  // panic, interrupt/task/other watchdog, brownout: say what was running then
         if ((r == 4 || r == 5 || r == 6 || r == 7 || r == 9) && doingMagic_ == kDoingMagic) {

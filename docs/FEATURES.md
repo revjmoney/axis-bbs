@@ -1,4 +1,4 @@
-# Axis Micro BBS Firmware (AXIS UNDERGROUND CNC): features and settings log
+# Axis Micro BBS (AXIS UNDERGROUND CNC test board): features and settings log
 
 Living record of every feature and setting, updated as the project goes. Status: **planned**, **in progress**, **working** (tested end to end), **dropped**. Design: [v1 design](superpowers/specs/2026-11-02-axis-underground-bbs-v1-design.md).
 
@@ -61,7 +61,7 @@ Living record of every feature and setting, updated as the project goes. Status:
 | Storage check at boot | working | SD card if it answers, else internal flash; shown in Info and on the sysop screen |
 | Nightly maintenance | planned | 4:00 AM: door maintenance, toss/scan, purge, log rotation |
 | AXIS ANSI screens | planned | Original art by Claude from TheDraw fonts + CNC motifs; Rev edits later |
-| Credits / about screen | working (basic) | "Axis Micro BBS Firmware by Rev. J. Money", rotatocam.com, jmscnc.com, license and third-party credits; required by the license |
+| Credits / about screen | working (basic) | "Axis Micro BBS by Rev. J. Money", rotatocam.com, jmscnc.com, license and third-party credits; required by the license |
 | SD swap for door memory | planned (v2) | Waiting on a good SD card from Rev's stash |
 | DOS Prompt door | working (tested live on board 1) | Built-in door `*DOSSHELL`: a C:\> prompt over the SD sandbox `dosbox` (nothing of the BBS reachable: `..` stops at the root, no other drives). Own password (salted SHA-256, set at the serial console with `@DOSPASS secret`; `@DOSPASS` alone disables it), masked input, 3 tries per visit, 10 minute board-wide lockout after 5 wrong in a row, every attempt logged. DIR CD MD RD TYPE COPY DEL REN CLS VER ECHO HELP EXIT; 16 MB sandbox quota. Running .COM/.EXE from the prompt comes next |
 | Log rotation | working | Board events go to internal flash `events.log`, rolled to `events.old` at 8 KB (16 KB total at most); the Logs screen keeps 40 lines / 2 KB in RAM and reloads the newest lines after a reboot |

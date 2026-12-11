@@ -1,4 +1,4 @@
-// AXIS Micro BBS installer page: the DOM, the downloads and the serial port.
+// Axis Micro BBS installer page: the DOM, the downloads and the serial port.
 // The decisions (what to write, dependencies, fingerprints) live in installer-logic.js (window.AxisLogic).
 // The flasher is esptool-js, pinned, loaded from jsDelivr only when INSTALL is pressed.
 
@@ -166,7 +166,7 @@ function fillReleases() {
   if (!tags.length) {
     sel.append(el("option", { text: "no release yet" }));
     sel.disabled = true;
-    $("release-note").textContent = "No AXIS Micro BBS release has been published to this site yet.";
+    $("release-note").textContent = "No Axis Micro BBS release has been published to this site yet.";
     state.release = null;
     return;
   }
@@ -401,7 +401,7 @@ function update() {
   });
 
   const parts = [];
-  if (wantsBoard) parts.push("AXIS Micro BBS on a " + (state.board === "esp32" ? "bare ESP32" : "CYD") + ", build " + buildLabel() + ", release " + (state.release || "none"));
+  if (wantsBoard) parts.push("Axis Micro BBS on a " + (state.board === "esp32" ? "bare ESP32" : "CYD") + ", build " + buildLabel() + ", release " + (state.release || "none"));
   if (wantsRadio) parts.push("LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM - LFD3K-SM on a Heltec " + state.radioModel.toUpperCase() + ", release " + (state.radio.version || "none yet"));
   $("summary").textContent = "You picked: " + parts.join("; then ") + ".";
 
@@ -735,8 +735,8 @@ async function flashJob(job, port, picks) {
     }
     if (job === "board") {
       log.line(plan.kind === "update"
-        ? "DONE. Your AXIS Micro BBS restarts with its users, messages and settings."
-        : "DONE. Your AXIS Micro BBS starts its setup wizard: join its AXIS-SETUP hotspot to set it up.", "note");
+        ? "DONE. Your Axis Micro BBS restarts with its users, messages and settings."
+        : "DONE. Your Axis Micro BBS starts its setup wizard: join its AXIS-SETUP hotspot to set it up.", "note");
     } else {
       log.line("DONE. The " + L.MODEM_NAME + " is restarting.", "note");
     }

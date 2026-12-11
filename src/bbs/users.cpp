@@ -83,7 +83,7 @@ void UserStore::parse(const std::string& text) {
 }
 
 void UserStore::formatTo(const std::function<void(const std::string&)>& put) const {
-    put("# Axis Micro BBS Firmware users (written by the board)\n");
+    put("# Axis Micro BBS users (written by the board)\n");
     for (const User& u : users_) put(formatUser(u));
 }
 
