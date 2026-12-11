@@ -1,4 +1,4 @@
-/* AXIS Micro BBS installer: the pure logic (no DOM, no serial port).
+/* Axis Micro BBS installer: the pure logic (no DOM, no serial port).
  * Loaded by install.html as a classic script (window.AxisLogic) and by
  * site/installer-logic.test.mjs through require(). The flash decision here is
  * tested against installer/test-fixtures/flash-plans.json, the same file the
@@ -11,7 +11,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var BOARD_NAME = "AXIS Micro BBS";
+  var BOARD_NAME = "Axis Micro BBS";
   var MODEM_NAME = "LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM - LFD3K-SM";
   var FIRST_INSTALL_WARNING = "This replaces everything on this board. Whatever it runs now, and its settings, will be gone.";
   var MULTIMODE_MARKER = "picker_nvs"; // only the LFD3K-SM multimode layout has this partition

@@ -49,7 +49,7 @@ def issue(number, login="caller", created="2026-11-13T11:00:00Z", pr=False, labe
 
 OPEN = {"number": 10, "state": "open", "labels": [{"name": "build-request"}]}
 READY = {"user": {"login": "github-actions[bot]"},
-         "body": "Your AXIS Micro BBS build is ready.\nhttps://revjmoney.github.io/axis-bbs/install.html?build=abc"}
+         "body": "Your Axis Micro BBS build is ready.\nhttps://revjmoney.github.io/axis-bbs/install.html?build=abc"}
 
 
 def fake_api(issues=(), live=None, comments=()):
@@ -495,7 +495,7 @@ class AnswerTest(unittest.TestCase):
         self.assertIn("https://revjmoney.github.io/axis-bbs/install.html?build=abcdef012345", text)
         self.assertIn("CYD", text)
         self.assertIn("v0.60", text)
-        self.assertIn("AXIS Micro BBS", text)
+        self.assertIn("Axis Micro BBS", text)
 
     def test_an_existing_build_gets_the_link_and_closes(self):
         text, close = self.answer(status="exists", build_result="skipped", publish_result="skipped",

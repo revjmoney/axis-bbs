@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Docs and Wiki: Axis Micro BBS Firmware</title>
-<meta name="description" content="The complete manual for Axis Micro BBS Firmware: a real telnet BBS for the ESP32 Cheap Yellow Display. Setup, calling in, themes, files, messages, multinode clustering, native LORD, the PC DOS emulator, the sysop console, every setting and every serial command.">
+<title>Docs and Wiki: Axis Micro BBS</title>
+<meta name="description" content="The complete manual for Axis Micro BBS: a real telnet BBS for the ESP32 Cheap Yellow Display. Setup, calling in, themes, files, messages, multinode clustering, native LORD, the PC DOS emulator, the sysop console, every setting and every serial command.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
-<meta property="og:title" content="Axis Micro BBS Firmware: Docs and Wiki">
+<meta property="og:title" content="Axis Micro BBS: Docs and Wiki">
 <meta property="og:description" content="Every feature and every setting of the telnet BBS that runs on an ESP32 touchscreen board.">
 <meta property="og:image" content="https://revjmoney.github.io/axis-bbs/media/main-menu.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Cpath d='M3 14V6h2V4h2V2h2v2h2v2h2v8h-3v-3H6v3zM6 9h4V7H6z' fill='%23AA5500'/%3E%3C/svg%3E">
@@ -22,13 +22,14 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&#9608;</span>AXIS <small>Micro BBS Firmware</small></a>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&#9608;</span>AXIS <small>Micro BBS</small></a>
     <nav class="site-nav" aria-label="Main">
       <a class="hide-sm" href="index.html#features"><span class="hk">L</span>earn more</a>
       <a href="docs.html" aria-current="page"><span class="hk">D</span>ocs</a>
       <a class="hide-sm" href="https://github.com/revjmoney/axis-bbs"><span class="hk">G</span>itHub</a>
       <a class="hide-sm" href="https://rotatocam.com">RotatoCAM</a>
       <a class="nav-coffee" href="https://buymeacoffee.com/revjmoney"><span class="blinky" aria-hidden="true">&#9608;</span> Buy me a coffee</a>
+      <a class="nav-coffee hide-sm" href="https://www.patreon.com/cw/jmscnc">Patreon (JMSCNC)</a>
       <a class="nav-buy" href="https://jmscnc.com/product/axis-underground-bbs-ready-to-plug-in/"><span class="hk">B</span>uy one</a>
     </nav>
   </div>
@@ -91,7 +92,7 @@
 <main class="doc" id="content">
 <section class="hub" id="hub" aria-labelledby="hub-title">
 <div class="hub-head"><div><div class="eyebrow">Docs / Wiki</div><h1 id="hub-title">The Manual</h1>
-<p class="lede">Every feature and every setting of Axis Micro BBS Firmware, one card per topic. Pick a card, or search.</p></div>
+<p class="lede">Every feature and every setting of Axis Micro BBS, one card per topic. Pick a card, or search.</p></div>
 <label class="search-box"><span class="search-prompt">Search for:</span><input type="search" class="doc-search" placeholder="zmodem, theme, lord ( / )" autocomplete="off"></label></div>
 <div class="box arealist"><h2 class="box-title">MESSAGE AREAS</h2><ul>
 <li><a href="#area-getting-started"><span class="al-n">[ 1]</span> <span class="al-name">Getting started</span><span class="al-dots" aria-hidden="true"></span><span class="al-c">4 topics</span></a></li>
@@ -156,7 +157,7 @@
 
 <article class="topic" id="overview" data-group="Getting started" aria-labelledby="overview-title">
 <header class="topic-head"><div class="eyebrow">Getting started</div><h2 id="overview-title">Overview</h2><dl class="msghead"><dt>Topic</dt><dd>Overview</dd><dt>Area</dt><dd>Getting started</dd><dt>From</dt><dd>Rev. J. Money</dd><dt>To</dt><dd>All</dd><dt>Updated</dt><dd>2026-11-04</dd><dt>Msg</dt><dd>1 of 34</dd></dl></header>
-<div class="lead"><div class="lead-text"><p class="lede">What the BBS is, what it does and what you need to run one.</p><p>Axis Micro BBS Firmware is a real, old-school bulletin board system that you call with a telnet terminal. It is written from scratch in C++ and runs entirely on the ESP32 "Cheap Yellow Display" (CYD, model ESP32-2432S028R): a 2.8 inch 320x240 touchscreen board with 4 MB of flash and no PSRAM. There is no PC behind it. The little board answers the calls, draws the ANSI screens, keeps the users and messages, serves the files over ZMODEM, and runs Legend of the Red Dragon as a native door written in C++.</p>
+<div class="lead"><div class="lead-text"><p class="lede">What the BBS is, what it does and what you need to run one.</p><p>Axis Micro BBS is a real, old-school bulletin board system that you call with a telnet terminal. It is written from scratch in C++ and runs entirely on the ESP32 "Cheap Yellow Display" (CYD, model ESP32-2432S028R): a 2.8 inch 320x240 touchscreen board with 4 MB of flash and no PSRAM. There is no PC behind it. The little board answers the calls, draws the ANSI screens, keeps the users and messages, serves the files over ZMODEM, and runs Legend of the Red Dragon as a native door written in C++.</p>
   <p>AXIS is now growing into a full native BBS for Linux (Windows coming soon) on the same shared C++ core, and the ESP32 build stays the small, compatible version: see <a href="#linux">AXIS on Linux</a>.</p>
   <p>The live board it was built for is <strong>AXIS UNDERGROUND CNC</strong>, run by Rev. J. Money, the maker of <a href="https://rotatocam.com">RotatoCAM</a>. The software is the same for anyone who flashes it.</p></div><div class="lead-fig"><figure class="crt"><a class="lb" href="media/axis-main-menu.png"><div class="screen"><img src="media/axis-main-menu.png" alt="The main menu in the Axis look: a drippy orange MENU banner over a boxed command list" loading="lazy" width="640" height="424"></div></a><figcaption>Main menu, Axis look</figcaption></figure></div></div>
 <div class="topic-body"><div class="figs">
@@ -480,7 +481,7 @@ LOGO.NC       AXIS logo, 2D pocket, 3 mm deep</code></pre>
   <details class="ref"><summary>Reference table: id, name (19 rows)</summary><div class="table-wrap"><table>
     <thead><tr><th>id</th><th>Name</th></tr></thead>
     <tbody>
-      <tr><td><code>axis</code></td><td>Axis Micro BBS Firmware</td></tr>
+      <tr><td><code>axis</code></td><td>Axis Micro BBS</td></tr>
       <tr><td><code>rotatocam-pro</code></td><td>RotatoCAM: Pro</td></tr>
       <tr><td><code>rotatocam-free</code></td><td>RotatoCAM: Free</td></tr>
       <tr><td><code>cnc-free</code></td><td>CNC Software: Freeware</td></tr>
@@ -1116,7 +1117,7 @@ pio run -e headless-ring -t upload --upload-port COM7   # with the eight-light r
     </tbody>
   </table></div></details>
   <p>Example <code>/axis.ini</code> (password hashes left out):</p>
-<details class="ref"><summary>Example file</summary><pre><code># Axis Micro BBS Firmware settings (written by the board; safe to edit)
+<details class="ref"><summary>Example file</summary><pre><code># Axis Micro BBS settings (written by the board; safe to edit)
 bbs_name=Axis Underground CNC
 sysop_handle=Rev
 location=Myrtle Beach, SC, USA
@@ -1135,7 +1136,7 @@ free_kb=512
 door1=lord|LORD|*LORD||none
 door2=ansiview|ANSI Pack Viewer|*ANSIVIEW|ansi|none
 door3=dos|DOS Prompt (password)|*DOSSHELL|dosbox|none
-area1=axis|Axis Micro BBS Firmware
+area1=axis|Axis Micro BBS
 area2=gcode|G-code and Toolpaths
 msgarea1=general|General Chatter
 msgarea2=cnc|CNC Shop Talk
@@ -1258,7 +1259,7 @@ build/axis_tests</code></pre>
 
 <article class="topic" id="license" data-group="Reference" aria-labelledby="license-title">
 <header class="topic-head"><div class="eyebrow">Reference</div><h2 id="license-title">License and credits</h2><dl class="msghead"><dt>Topic</dt><dd>License and credits</dd><dt>Area</dt><dd>Reference</dd><dt>From</dt><dd>Rev. J. Money</dd><dt>To</dt><dd>All</dd><dt>Updated</dt><dd>2026-11-04</dd><dt>Msg</dt><dd>34 of 34</dd></dl></header>
-<div class="lead"><div class="lead-text"><p class="lede">GPL-3.0-or-later with the attribution term.</p><p>Axis Micro BBS Firmware and the AXIS UNDERGROUND CNC board are created by <strong>Rev. J. Money</strong>, the maker of RotatoCAM: <a href="https://rotatocam.com">rotatocam.com</a> and <a href="https://jmscnc.com">jmscnc.com</a>.</p>
+<div class="lead"><div class="lead-text"><p class="lede">GPL-3.0-or-later with the attribution term.</p><p>Axis Micro BBS and the AXIS UNDERGROUND CNC board are created by <strong>Rev. J. Money</strong>, the maker of RotatoCAM: <a href="https://rotatocam.com">rotatocam.com</a> and <a href="https://jmscnc.com">jmscnc.com</a>.</p>
   <p>Copyright (C) 2026 Rev. J. Money. This project is free software under the <strong>GNU General Public License v3.0 or later</strong>. You can use, study, change and share it, but anything you distribute that is built from it must also be GPL-3.0 with its source available, and you must keep the copyright notices.</p>
   <p><strong>Additional term under GPLv3 section 7(b):</strong> any copy or derived work, in whole or in part, must keep the "Copyright (C) 2026 Rev. J. Money" notices in the source files, must keep the author credit (Rev. J. Money, rotatocam.com, jmscnc.com) in the README or an equivalent file, and, if it has an interactive interface, must keep that credit visible in its credits or about screen. On the BBS that is the <kbd>C</kbd>redits screen.</p>
   
@@ -1273,7 +1274,7 @@ build/axis_tests</code></pre>
 <footer class="site-footer">
   <div class="wrap">
     <div class="titleblock" role="contentinfo" aria-label="Title block">
-      <div class="tb title wide"><span>Title</span><b>Axis Micro BBS Firmware</b></div>
+      <div class="tb title wide"><span>Title</span><b>Axis Micro BBS</b></div>
       <div class="tb"><span>Part</span><b>AXIS-BBS</b></div>
       <div class="tb"><span>Rev</span><b>0.54</b></div>
       <div class="tb wide"><span>Drawn</span><b>Rev. J. Money, the maker of RotatoCAM</b></div>
@@ -1289,11 +1290,12 @@ build/axis_tests</code></pre>
           <li><a href="https://jmscnc.com/product/axis-underground-bbs-ready-to-plug-in/">Buy a ready-to-plug-in unit</a></li>
           <li><a href="docs.html">Docs / Wiki</a></li>
           <li><a class="coffee" href="https://buymeacoffee.com/revjmoney">Buy me a coffee</a></li>
+          <li><a class="coffee" href="https://www.patreon.com/cw/jmscnc">Patreon (JMSCNC)</a></li>
         </ul>
       </div>
     </div>
     <p class="fineprint">Copyright (C) 2026 Rev. J. Money. GPL-3.0-or-later with an attribution term: keep the credit "Rev. J. Money, rotatocam.com, jmscnc.com".</p>
-    <p class="fineprint coffee-line"><a href="https://buymeacoffee.com/revjmoney"><span class="blinky" aria-hidden="true">&#9608;</span> Like the board? Buy Rev a coffee</a></p>
+    <p class="fineprint coffee-line"><a href="https://buymeacoffee.com/revjmoney"><span class="blinky" aria-hidden="true">&#9608;</span> Like the board? Buy Rev a coffee</a> <span class="c-grey">&middot;</span> <a href="https://www.patreon.com/cw/jmscnc">Patreon (JMSCNC)</a></p>
 <p class="fineprint">Text face: the IBM VGA 8x16 glyphs as packaged by VileR (int10h.org), CC BY-SA 4.0, built into a webfont from the board's own font table.</p>
   </div>
 </footer>

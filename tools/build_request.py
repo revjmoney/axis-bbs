@@ -1,4 +1,4 @@
-"""Custom AXIS Micro BBS builds asked for with the "Build request" issue form.
+"""Custom Axis Micro BBS builds asked for with the "Build request" issue form.
 
     python -I tools/build_request.py check --event EVENT.json --index INDEX.json --builds LIST --out FILE
     python -I tools/build_request.py manifest BUILD_DIR OUT_DIR --off a,b --release v0.60 --fingerprint FP
@@ -344,15 +344,15 @@ def answer(parse_result, status, reason, fingerprint, target, release, off, buil
     if features is None:
         features = buildopts.load(ROOT)[0]
     site = pages_url(repo) if REPO.match(repo or "") else ""
-    failed = ("This AXIS Micro BBS build request did not finish. The run is here:\n%s\n\n"
+    failed = ("This Axis Micro BBS build request did not finish. The run is here:\n%s\n\n"
               "Rev will take a look; you can also edit the issue to try again." % run_url)
     if parse_result != "success":
         return failed, False
     if status == "done":
-        return ("This issue already has its AXIS Micro BBS answer above. For another combination, "
+        return ("This issue already has its Axis Micro BBS answer above. For another combination, "
                 "open a new Build request."), True
     if status == "refused":
-        return ("This AXIS Micro BBS build request was not built: %s.\n\n"
+        return ("This Axis Micro BBS build request was not built: %s.\n\n"
                 "Edit the issue (tick or untick the form's boxes) to try again." % reason), False
     if status == "preset":
         return ("No build needed: %s (release %s).\n\n%sinstall.html\n" % (reason, release, site)), True
@@ -361,7 +361,7 @@ def answer(parse_result, status, reason, fingerprint, target, release, off, buil
         return failed, False
     if not FINGERPRINT.match(fingerprint or ""):
         return failed, False
-    head = ("Your AXIS Micro BBS build is ready." if built else
+    head = ("Your Axis Micro BBS build is ready." if built else
             "This combination was built before, so it is ready now.")
     board = TARGETS.get(target, "")
     text = (

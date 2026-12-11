@@ -1,5 +1,5 @@
 [Unit]
-Description=AXIS BBS (axispc, the native PC program)
+Description=Axis Micro BBS (axispc, the native PC program)
 After=network-online.target
 Wants=network-online.target
 

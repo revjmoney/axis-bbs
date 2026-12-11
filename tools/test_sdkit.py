@@ -46,7 +46,7 @@ class KitTest(unittest.TestCase):
         sdkit.write_kit(self.stage, self.out)
         with zipfile.ZipFile(self.out) as z:
             text = z.read("README.txt").decode("utf-8")
-        self.assertIn("AXIS Micro BBS", text)
+        self.assertIn("Axis Micro BBS", text)
         self.assertIn("scripts/", text)
         self.assertNotIn("themes/", text)  # only the folders this kit has
         self.assertNotIn("\u2014", text)

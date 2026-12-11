@@ -81,7 +81,7 @@ class DecisionTest(unittest.TestCase):
                          "This replaces everything on this board. Whatever it runs now, and its settings, will be gone.")
         self.assertEqual(F.MULTIMODE_MARKER, PLANS["multimode_marker"])
         self.assertEqual(F.MODEM_NAME, "LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM - LFD3K-SM")
-        self.assertEqual(F.BOARD_NAME, "AXIS Micro BBS")
+        self.assertEqual(F.BOARD_NAME, "Axis Micro BBS")
         logic = readable("site/installer-logic.js")
         for value in (F.FIRST_INSTALL_WARNING, F.MODEM_NAME, F.BOARD_NAME, F.MULTIMODE_MARKER):
             self.assertIn('"%s"' % value, logic)
@@ -368,7 +368,7 @@ class FlashPathTest(unittest.TestCase):
             self.assertEqual(writes[0][writes[0].index(flag) + 1], "keep")
         self.assertIn("Users, messages and settings stay.", text)
         self.assertIn("DATAMASTER WRITING", text)
-        self.assertIn("DONE. Your AXIS Micro BBS restarts", text)
+        self.assertIn("DONE. Your Axis Micro BBS restarts", text)
 
     def test_first_install_waits_for_the_typed_confirm_then_erases_and_writes(self):
         code, fake, text, asked = self.run_flash("board-first-stock", "axis-board", ESP32_FLASH_ID, answer="REPLACE")
@@ -848,7 +848,7 @@ class ScriptDryRunTest(unittest.TestCase):
             else:
                 code, out = self.run_.ps(["-Source", empty, "-Board", "everything"], home)
             self.assertNotEqual(code, 0, shell + out)
-            self.assertIn("is not an AXIS Micro BBS source folder", out, shell)
+            self.assertIn("is not an Axis Micro BBS source folder", out, shell)
             self.assertFalse(os.path.exists(part), shell)
             self.assertTrue(os.path.exists(keep), shell)
             self.assertTrue(os.path.isdir(os.path.join(self.tmp, "my")), shell)
@@ -965,7 +965,7 @@ class TextTest(unittest.TestCase):
             text = readable(path)
             self.assertNotIn("LORA FLOWTRON", text.upper().replace("LRA FLOWTRON", ""), path)
             self.assertIn("LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM - LFD3K-SM", text, path)
-            self.assertIn("AXIS Micro BBS", text, path)
+            self.assertIn("Axis Micro BBS", text, path)
 
     def test_the_scripts_first_screen(self):
         for path in SCRIPTS:

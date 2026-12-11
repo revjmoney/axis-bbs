@@ -1,4 +1,4 @@
-"""The SD card kit for a first install of the AXIS Micro BBS: sdcard-kit.zip.
+"""The SD card kit for a first install of the Axis Micro BBS: sdcard-kit.zip.
 
     python -I tools/sdkit.py OUT.zip [--with-themes] [--with-lord]
 
@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 # staged folder -> folder on the card (see install_cyd.install_card)
 CARD = (("themes", "themes"), ("lord", "doors/lord"), ("scripts", "scripts"))
 
-README_HEAD = """AXIS Micro BBS SD card kit
+README_HEAD = """Axis Micro BBS SD card kit
 by Rev. J. Money / jmscnc.com
 
 For a first install. Copy everything in this zip to the root of the board's SD card

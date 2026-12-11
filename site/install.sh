@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Rev. J. Money
-# Build AXIS Micro BBS, the LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM - LFD3K-SM, or both on your own
+# Build Axis Micro BBS, the LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM - LFD3K-SM, or both on your own
 # Linux PC, and flash them. The installer page fills in this command from your picks:
 #
 #   curl -fsSL https://revjmoney.github.io/axis-bbs/install.sh | sh -s -- --board no-doors --target cyd --release v0.61 --flash
@@ -14,8 +14,8 @@
 #   --flash             flash what was built (otherwise it only builds)
 #   --port PORT         the board's serial port, for example /dev/ttyUSB0 (asked when left out)
 #   --radio-port PORT   the radio's port when both are flashed (asked when left out)
-#   --release TAG       the AXIS Micro BBS release to build (the latest when left out)
-#   --source DIR        build from this AXIS Micro BBS source folder instead of the release download
+#   --release TAG       the Axis Micro BBS release to build (the latest when left out)
+#   --source DIR        build from this Axis Micro BBS source folder instead of the release download
 #   --dry-run           print every step, download nothing, build nothing, flash nothing
 #
 # Tools go into ~/.axis-build (or $AXIS_BUILD_HOME): a Python venv with PlatformIO 6.1.18 and
@@ -57,7 +57,7 @@ run_tty() {
 
 banner() {
     say "=================================================================="
-    say " AXIS Micro BBS: build it yourself"
+    say " Axis Micro BBS: build it yourself"
     say " and the $MODEM_NAME"
     say " by Rev. J. Money / jmscnc.com"
     say "=================================================================="
@@ -99,7 +99,7 @@ parse_args() {
 check_system() {
     case "$(uname -s 2>/dev/null)" in
         Linux) ;;
-        Darwin) stop "macOS is not supported. AXIS Micro BBS builds on Windows and Linux only." ;;
+        Darwin) stop "macOS is not supported. Axis Micro BBS builds on Windows and Linux only." ;;
         *) stop "This system ($(uname -s 2>/dev/null)) is not supported. Use Linux, or install.ps1 on Windows." ;;
     esac
 }
@@ -233,30 +233,30 @@ latest_release() {
     fetch "${AXIS_SITE}releases/index.json" "$TOOLS/index.json"
     RELEASE=$(py -I -c 'import json, sys; sys.stdout.write(json.load(open(sys.argv[1]))["latest"] or "")' "$TOOLS/index.json")
     rm -f "$TOOLS/index.json"
-    [ -n "$RELEASE" ] || stop "there is no AXIS Micro BBS release yet"
+    [ -n "$RELEASE" ] || stop "there is no Axis Micro BBS release yet"
     printf '%s' "$RELEASE" | grep -q '[^A-Za-z0-9._-]' && stop "the release index names an odd tag"
     say "Latest release: $RELEASE"
 }
 
 setup_source() {
     if [ -n "$SOURCE" ]; then
-        step "AXIS Micro BBS source: $SOURCE"
+        step "Axis Micro BBS source: $SOURCE"
         SRC=$(cd "$SOURCE" 2>/dev/null && pwd) || stop "no folder $SOURCE"
-        [ -f "$SRC/installer/presets.json" ] || stop "$SRC is not an AXIS Micro BBS source folder"
+        [ -f "$SRC/installer/presets.json" ] || stop "$SRC is not an Axis Micro BBS source folder"
         check_source_files
         return 0
     fi
     [ -n "$RELEASE" ] || latest_release
-    step "AXIS Micro BBS source at release $RELEASE"
+    step "Axis Micro BBS source at release $RELEASE"
     SRC="$TOOLS/src/axis-bbs-$RELEASE"
-    get_source "AXIS Micro BBS" "$AXIS_REPO/archive/refs/tags/$RELEASE.tar.gz" "$SRC"
+    get_source "Axis Micro BBS" "$AXIS_REPO/archive/refs/tags/$RELEASE.tar.gz" "$SRC"
     dry || check_source_files
 }
 
 # A release older than these scripts has no lists or flasher to build and flash with.
 check_source_files() {
     for f in installer/presets.json installer/features.json installer/radio.json tools/buildopts.py tools/axis_flash.py; do
-        [ -f "$SRC/$f" ] || stop "This AXIS Micro BBS source has no $f: release ${RELEASE:-here} predates the build-it-yourself scripts. Pick a newer release."
+        [ -f "$SRC/$f" ] || stop "This Axis Micro BBS source has no $f: release ${RELEASE:-here} predates the build-it-yourself scripts. Pick a newer release."
     done
 }
 
@@ -322,7 +322,7 @@ flash_images() { # KIND IMAGES PORT [--headless]
 }
 
 board_job() {
-    step "AXIS Micro BBS for a $( [ "$TARGET" = esp32 ] && echo 'bare ESP32' || echo CYD )"
+    step "Axis Micro BBS for a $( [ "$TARGET" = esp32 ] && echo 'bare ESP32' || echo CYD )"
     if [ -n "$FLASH" ]; then probe board "$PORT"; fi
     say "Building with AXIS_OFF=$AXIS_OFF_VALUE"
     run env PLATFORMIO_CORE_DIR="$TOOLS/platformio" AXIS_OFF="$AXIS_OFF_VALUE" "$VPY" -m platformio run -d "$SRC" -e cyd
@@ -437,7 +437,7 @@ main() {
     [ "$DO_RADIO" = 1 ] && radio_job
     say ""
     if dry; then say "DRY RUN finished: nothing was downloaded, built or flashed."
-    else say "Finished. AXIS Micro BBS by Rev. J. Money / jmscnc.com"; fi
+    else say "Finished. Axis Micro BBS by Rev. J. Money / jmscnc.com"; fi
 }
 
 main "$@"

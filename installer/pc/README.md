@@ -1,6 +1,6 @@
 # axispc on Linux: package, AppImage and service
 
-`axispc` is the AXIS BBS built as a native PC program (the same shared core the ESP32 board
+`axispc` is Axis Micro BBS built as a native PC program (the same shared core the ESP32 board
 runs), on one event loop thread with no 4 session cap. CI builds it for x86_64, ARM64 and
 32-bit ARM (armhf) as a Debian package (`.deb`) and an AppImage.
 

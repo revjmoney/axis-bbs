@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Rev. J. Money
-"""Flash AXIS Micro BBS or the LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM - LFD3K-SM from a PC.
+"""Flash Axis Micro BBS or the LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM - LFD3K-SM from a PC.
 
 The build scripts (site/install.sh, site/install.ps1) call this after a build. It decides the
 same way as the installer page (site/installer-logic.js planFlash and guardRegions): an update
@@ -29,7 +29,7 @@ import sys
 import tempfile
 import time
 
-BOARD_NAME = "AXIS Micro BBS"
+BOARD_NAME = "Axis Micro BBS"
 MODEM_NAME = "LRA FLOWTRON DATAMASTER 3000 SERIAL MODEM - LFD3K-SM"
 FIRST_INSTALL_WARNING = ("This replaces everything on this board. "
                          "Whatever it runs now, and its settings, will be gone.")
@@ -797,8 +797,8 @@ def flash(kind, images_dir, port, out, headless=False, dry_run=False, device_inf
         else:
             out.line("The board did not confirm headless. Open a serial terminal at 115200 baud and type @HEADLESS on")
     if kind == "board":
-        out.line("DONE. Your AXIS Micro BBS restarts with its users, messages and settings." if plan["kind"] == "update"
-                 else "DONE. Your AXIS Micro BBS starts its setup wizard: join its AXIS-SETUP hotspot to set it up.")
+        out.line("DONE. Your Axis Micro BBS restarts with its users, messages and settings." if plan["kind"] == "update"
+                 else "DONE. Your Axis Micro BBS starts its setup wizard: join its AXIS-SETUP hotspot to set it up.")
     else:
         out.line("DONE. The %s is restarting." % MODEM_NAME)
     return 0
@@ -890,7 +890,7 @@ def main(argv=None, out=None, runner=None, ask=ask_terminal):
     except (AttributeError, ValueError):
         pass
     out = out or Out()
-    ap = argparse.ArgumentParser(prog="axis_flash", description="Flash AXIS Micro BBS or the " + MODEM_NAME + ".")
+    ap = argparse.ArgumentParser(prog="axis_flash", description="Flash Axis Micro BBS or the " + MODEM_NAME + ".")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("ports")
     p = sub.add_parser("probe")

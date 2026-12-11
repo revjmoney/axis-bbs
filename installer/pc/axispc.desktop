@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=AXIS BBS
+Name=Axis Micro BBS
 GenericName=Bulletin Board System
-Comment=Run the AXIS BBS on this PC in a terminal (the sysop WFC screen)
+Comment=Run Axis Micro BBS on this PC in a terminal (the sysop WFC screen)
 Exec=axispc --terminal
 Icon=axispc
 Terminal=true
